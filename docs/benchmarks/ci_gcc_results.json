@@ -1,0 +1,9 @@
+{
+  "compiler": "GCC 15",
+  "samples": 100000,
+  "budget_ns": 1000000,
+  "ftti_ns": 10000000,
+  "nominal_1khz_step_ns": {"p50": 80, "p99": 91, "p999": 110, "max": 20846},
+  "fault_isolation_step_ns": {"p50": 80, "p99": 91, "p999": 100, "max": 13947},
+  "golden_final_audit_hash": "0x1dc11cd3"
+}

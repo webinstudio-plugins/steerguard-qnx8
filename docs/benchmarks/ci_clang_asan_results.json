@@ -1,0 +1,9 @@
+{
+  "compiler": "Clang 21.1.8 ASan+UBSan",
+  "samples": 100000,
+  "budget_ns": 1000000,
+  "ftti_ns": 10000000,
+  "nominal_1khz_step_ns": {"p50": 240, "p99": 301, "p999": 401, "max": 35904},
+  "fault_isolation_step_ns": {"p50": 240, "p99": 260, "p999": 291, "max": 12839},
+  "golden_final_audit_hash": "0x1dc11cd3"
+}

@@ -20,6 +20,15 @@ Modern steer-by-wire (SbW) automotive architectures remove the continuous mechan
 5. **QNX Neutrino 8.0 Native Architecture (Zero Discontinued 7.1 APS):** Uses `SCHED_FIFO` priority bands (`63` timer pulse, `58` safety voter, `52` CAN-FD/SOME/IP gateway, `40` HMI telemetry), `PTHREAD_PRIO_INHERIT` mutexes, `secpol_transition_type()`, `procmgr_ability()`, `qnx8/steerguard.secpol`, and `qnx8/steerguard_aarch64le.build`.
 6. **Tamper-Evident FNV-1a Telemetry Chain & 64/64 Bit-Exact C11 ↔ JS Parity:** Every 1 ms step hashes mode, fault bitmask, fused/actuated angles, envelope limit, and E2E CRC into a 32-bit FNV-1a chain verified identically between compiled C11 and the live browser workbench in CI.
 
+## Verified CI Benchmarks & Parity Proof
+
+GitHub Actions CI Run: https://github.com/webinstudio-plugins/steerguard-qnx8/actions/runs/49180388310
+
+| Toolchain | Samples | Nominal 1 kHz Step (`p50 / p99 / p999`) | Fault Isolation Step (`p50 / p99 / p999`) | Heap Calls | 64/64 C11↔JS Hash |
+| --- | ---: | ---: | ---: | ---: | --- |
+| **GCC 15 (`-O3`, `-Wl,--wrap=malloc`)** | `100,000` | **`80 ns / 91 ns / 110 ns`** | **`80 ns / 91 ns / 100 ns`** | **`0`** | **`0x1dc11cd3`** |
+| **Clang 21.1.8 (`ASan + UBSan`)** | `100,000` | **`240 ns / 301 ns / 401 ns`** | **`240 ns / 260 ns / 291 ns`** | **`0 errors`** | **`0x1dc11cd3`** |
+
 ## Build & Verify (Host C11 + JS Parity)
 
 ```bash
