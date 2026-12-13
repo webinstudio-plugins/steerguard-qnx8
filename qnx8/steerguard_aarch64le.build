@@ -1,0 +1,23 @@
+# SteerGuardQNX 8.0 — QNX 8.0 mkifs Boot Image Buildfile (aarch64le)
+# Target: NXP S32G / Raspberry Pi 4 QNX 8.0 Automotive Reference BSP
+# Note: Strict QNX 8.0 SCHED_FIFO + secpol boot (zero discontinued QNX 7.1 APS)
+
+[virtual=aarch64le,raw] boot = {
+    startup-bcm2711-rpi4 -v
+    PATH=/proc/boot:/bin:/usr/bin LD_LIBRARY_PATH=/proc/boot:/lib:/usr/lib procnto-smp-instr -v
+}
+
+[+script] startup-script = {
+    procmgr_symlink ../../proc/boot/libc.so.6 /usr/lib/ldqnx-64.so.2
+    display_msg "SteerGuardQNX 8.0 — ISO 26262 ASIL-D Steer-by-Wire Supervisor"
+    secpolpush /etc/system/config/secpol.bin
+    on -T steerguard_voter_t -p 58f /proc/boot/steerguard_resmgr &
+    waitfor /dev/steerguard0 5
+    display_msg "SteerGuardQNX 8.0 /dev/steerguard0 online (1 kHz SCHED_FIFO)"
+}
+
+[type=link] /bin/sh=/proc/boot/ksh
+libc.so
+libsecpol.so
+/etc/system/config/secpol.bin=steerguard.secpol.bin
+/proc/boot/steerguard_resmgr=steerguard_resmgr

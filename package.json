@@ -1,0 +1,10 @@
+{
+  "name": "steerguard-qnx8",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ISO 26262 ASIL-D Deterministic Steer-by-Wire & AUTOSAR E2E Profile-1 Safety Supervisor for QNX 8.0",
+  "scripts": {
+    "verify": "node scripts/verify_all.mjs"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,52 @@
+name: SteerGuardQNX 8.0 C11 Safety Kernel & Workbench CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  c11-gcc-and-zero-heap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & Build (GCC C11 + Linker Heap Trap)
+        run: |
+          mkdir -p benchmarks
+          CC=gcc cmake -S . -B build-gcc -DCMAKE_BUILD_TYPE=Release -DSG_ENABLE_HEAP_WRAP=ON
+          cmake --build build-gcc --parallel 2
+      - name: Run ISO 26262 Safety Kernel + Zero-Heap Proof
+        run: ctest --test-dir build-gcc --output-on-failure --verbose
+      - name: Run 100k-Sample Latency Benchmark & Export Golden Trace
+        run: ./build-gcc/bench_and_trace benchmarks/ci_gcc_results.json benchmarks/golden_trace.json "GCC $(gcc -dumpversion)"
+      - name: Cross-Verify Browser JS Twin Bit-for-Bit Against C11 Golden Trace
+        run: node scripts/verify_all.mjs benchmarks/golden_trace.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gcc-benchmarks-and-trace
+          path: |
+            benchmarks/ci_gcc_results.json
+            benchmarks/golden_trace.json
+
+  c11-clang-asan-ubsan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure & Build (Clang + ASan + UBSan)
+        run: |
+          mkdir -p benchmarks
+          CC=clang CFLAGS="-fsanitize=address,undefined -fno-omit-frame-pointer -O2" \
+            cmake -S . -B build-clang -DCMAKE_BUILD_TYPE=RelWithDebInfo
+          cmake --build build-clang --parallel 2
+      - name: Run Safety Kernel Under ASan + UBSan
+        run: ASAN_OPTIONS=detect_leaks=1 UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1 ctest --test-dir build-clang --output-on-failure --verbose
+      - name: Run Sanitized Latency Benchmark
+        run: ./build-clang/bench_and_trace benchmarks/ci_clang_asan_results.json benchmarks/golden_trace_clang.json "Clang $(clang -dumpversion) ASan+UBSan"
+      - name: Structural QNX 8.0 Resource Manager & Secpol Audit
+        run: node scripts/verify_all.mjs benchmarks/golden_trace_clang.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clang-asan-benchmarks
+          path: |
+            benchmarks/ci_clang_asan_results.json
+            benchmarks/golden_trace_clang.json

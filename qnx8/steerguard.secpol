@@ -1,0 +1,29 @@
+# SteerGuardQNX 8.0 — QNX Neutrino 8.0 Least-Privilege Security Policy (secpol)
+# Enforces strict ISO 26262 freedom-from-interference between safety voter, CAN-FD/SOME/IP
+# gateway, and read-only digital cockpit HMI telemetry. Zero QNX 7.1 APS dependencies.
+
+type steerguard_voter_t;
+type steerguard_gateway_t;
+type steerguard_hmi_t;
+
+# Safety voter: owns /dev/steerguard0, real-time SCHED_FIFO priority up to 63,
+# zero network sockets, zero process spawning, zero filesystem writes.
+allow steerguard_voter_t self:ability {
+    priority/63
+    pathspace
+    memlock
+};
+allow_attach steerguard_voter_t /dev/steerguard0;
+
+# CAN-FD / SOME/IP-SD gateway: may open/write AUTOSAR E2E-protected frames to /dev/steerguard0
+# Cannot raise priority above 52 or tamper with voter memory/signals.
+allow steerguard_gateway_t self:ability {
+    priority/52
+};
+allow steerguard_gateway_t steerguard_voter_t:channel connect;
+
+# Digital Cockpit HMI telemetry consumer: read-only telemetry, priority capped at 40.
+allow steerguard_hmi_t self:ability {
+    priority/40
+};
+allow steerguard_hmi_t steerguard_voter_t:channel connect;
