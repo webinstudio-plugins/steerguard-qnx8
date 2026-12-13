@@ -1,0 +1,8 @@
+demo_tmp/
+build/
+build-*/
+node_modules/
+*.mp4
+*.webm
+*.mp3
+.DS_Store

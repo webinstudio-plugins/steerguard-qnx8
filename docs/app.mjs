@@ -81,7 +81,7 @@ function makeScenarioFrame() {
   let flipCrc = false;
 
   if (scenario === 'nominal') {
-    const wave = Math.round(Math.sin(scenarioTick * 0.11) * 14000);
+    const wave = Math.round(Math.sin(scenarioTick * 0.03) * 12000);
     cmd = wave;
     el.cmdSlider.value = String(cmd);
     el.cmdReadout.textContent = fmtDeg(cmd);
@@ -207,13 +207,13 @@ function render(frame, out) {
   el.rackPointer.setAttribute('x', rackX.toFixed(1));
 
   el.chAReadout.textContent = fmtDeg(frame.ch_a_angle_mdeg);
-  const aIso = (out.fault_mask & (SG_FAULT.CH_A_ISOLATED | SG_FAULT.CH_A_HW)) !== 0;
-  el.chAState.textContent = aIso ? 'ISOLATED' : 'LOCKED';
+  const aIso = (out.fault_mask & (SG_FAULT.CH_A_ISOLATED | SG_FAULT.CH_A_HW | SG_FAULT.DUAL_SENSOR_LOSS)) !== 0 || !frame.ch_a_hw_ok;
+  el.chAState.textContent = aIso ? (frame.ch_a_hw_ok ? 'ISOLATED' : 'OFFLINE') : 'LOCKED';
   el.chAState.className = `tag ${aIso ? 'tag-bad' : 'tag-ok'}`;
 
   el.chBReadout.textContent = fmtDeg(frame.ch_b_angle_mdeg);
-  const bIso = (out.fault_mask & (SG_FAULT.CH_B_ISOLATED | SG_FAULT.CH_B_HW)) !== 0;
-  el.chBState.textContent = bIso ? 'ISOLATED' : 'LOCKED';
+  const bIso = (out.fault_mask & (SG_FAULT.CH_B_ISOLATED | SG_FAULT.CH_B_HW | SG_FAULT.DUAL_SENSOR_LOSS)) !== 0 || !frame.ch_b_hw_ok;
+  el.chBState.textContent = bIso ? (frame.ch_b_hw_ok ? 'ISOLATED' : 'OFFLINE') : 'LOCKED';
   el.chBState.className = `tag ${bIso ? 'tag-bad' : 'tag-ok'}`;
 
   el.fusedReadout.textContent = fmtDeg(out.fused_angle_mdeg);
