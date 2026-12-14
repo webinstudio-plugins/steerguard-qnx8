@@ -5,7 +5,19 @@
 Built for the **QNX Global Hackathon 2026 — Track 2: Automotive and Mobility**.
 
 - **Interactive Live Workbench (GitHub Pages):** https://webinstudio-plugins.github.io/steerguard-qnx8/
+- **Live Demo Video (YouTube, 1080p):** https://youtu.be/x7ZRJC9SE6c
+- **Devpost Submission (Track 2: Automotive & Mobility):** https://devpost.com/software/steerguardqnx-8-0
 - **Repository:** https://github.com/webinstudio-plugins/steerguard-qnx8
+
+## Workbench Screenshots
+
+| Nominal Highway (`110 km/h`, `0x1dc11cd3`) | Rollover Envelope Clamp (`130 km/h` → `±42.0°`) |
+| --- | --- |
+| ![Nominal Highway](assets/01_nominal_highway_workbench.png) | ![Rollover Clamp](assets/02_rollover_envelope_clamp.png) |
+
+| Dual Sensor Loss → `SAFE_LOCKOUT` & Clutch `ENGAGED` | C11 Zero-Heap & CI Proof (`80 ns` GCC / `0` ASan errors) |
+| --- | --- |
+| ![Safe Lockout](assets/03_sensor_isolation_e2e_lockout.png) | ![CI Proof](assets/04_qnx8_architecture_ci_proof.png) |
 
 ## What It Solves
 
