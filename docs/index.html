@@ -1,176 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SteerGuardQNX 8.0 — ISO 26262 ASIL-D Steer-by-Wire Supervisor</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070A0F">
+  <title>SteerGuardQNX 8.0 — Steer-by-Wire Workbench</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2306b6d4' d='M16 1 30 6V16Q28 26 16 31 4 26 2 16V6Z'/%3E%3Ccircle fill='none' stroke='%23070A0F' stroke-width='3' cx='16' cy='14' r='8'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.mjs"></script>
 </head>
 <body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="shield" viewBox="0 0 32 36">
+      <path d="M16 2 30 7v9q0 11-14 18Q2 27 2 16V7Z" fill="#06b6d4" fill-opacity=".1" stroke="#22d3ee" stroke-width="2.4"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="16" cy="16" r="8"/><path d="M8 15q8-3 16 0m-16 0q8 1 8 9 0-8 8-9"/></g>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.13c-3.21.7-3.88-1.35-3.88-1.35-.53-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.26-1.28-5.26-5.69 0-1.26.45-2.29 1.19-3.1-.12-.3-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.42.36.78 1.06.78 2.14v3.12c0 .31.22.67.8.56A11.5 11.5 0 0 0 12 .8"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="step" viewBox="0 0 24 24"><path d="M5 5v14l10-7ZM19 5v14"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+    <symbol id="controls" viewBox="0 0 24 24"><path d="M2 7h5m5 0h10M2 17h11m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="M14 2 4 14h7l-1 8L20 10h-7Z"/></symbol>
+    <symbol id="road" viewBox="0 0 24 24"><path d="M3 21 7 3m10 0 4 18M12 3v3m0 4v4m0 4v3"/></symbol>
+    <symbol id="limit" viewBox="0 0 24 24"><path d="M3 18a10 10 0 1 1 18 0M12 14l5-6M6 13H4m8-6V5m6 8h2"/><circle cx="12" cy="15" r="2"/></symbol>
+    <symbol id="wave" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="freeze" viewBox="0 0 24 24"><path d="M2 18h4V6h5v12h4V6h7"/></symbol>
+    <symbol id="loss" viewBox="0 0 24 24"><path d="M3 3l18 18M4 16v4m5-9v9m5-4v4m0-14v2m5-5v10"/></symbol>
+    <symbol id="crc" viewBox="0 0 24 24"><path d="M12 2 3 5v6q0 7 9 11 9-4 9-11V5ZM9 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M10 2h4m-2 3V2m0 7v5l3 1m3-8 2-2"/></symbol>
+    <symbol id="wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 11q10-4 20 0M2 11q9 1 9 11m2 0q0-10 9-11"/><circle cx="12" cy="13" r="1"/></symbol>
+    <symbol id="clutch" viewBox="0 0 24 24"><path d="M2 12h5m10 0h5M7 5v14M17 5v14M10 8v8m4-8v8"/></symbol>
+    <symbol id="sensors" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8 8q-4 4 0 8m8 0q4-4 0-8M5 5q-7 7 0 14m14 0q7-7 0-14"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9Z"/></symbol>
+    <symbol id="log" viewBox="0 0 24 24"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></symbol>
+  </svg>
+
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-mark" aria-hidden="true">SG</div>
-      <div>
-        <h1>SteerGuardQNX <span>8.0</span></h1>
-        <p class="subtitle">ISO 26262 ASIL-D Steer-by-Wire &amp; AUTOSAR E2E Profile-1 Supervisor for QNX Neutrino 8.0</p>
-      </div>
-    </div>
-    <div class="header-badges">
-      <span id="modeBadge" class="pill pill-normal">NORMAL</span>
-      <span id="parityBadge" class="pill pill-cyan">C11 ↔ JS 64/64 VERIFYING…</span>
-      <span class="pill pill-muted">1 kHz · FTTI ≤ 10 ms · 0 Heap</span>
+    <div class="wrap bar">
+      <div class="brand"><svg aria-hidden="true"><use href="#shield"/></svg>SteerGuard<span>QNX</span><b>8.0</b></div>
+      <span class="standard">ISO 26262 · ASIL-D</span>
+      <nav aria-label="Project links">
+        <a href="https://github.com/webinstudio-plugins/steerguard-qnx8" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub<svg class="arrow"><use href="#external"/></svg></a>
+        <a href="https://github.com/webinstudio-plugins/steerguard-qnx8/actions/runs/49180388310" target="_blank" rel="noopener"><svg><use href="#check"/></svg>CI Run<svg class="arrow"><use href="#external"/></svg></a>
+        <a class="demo" href="https://youtu.be/x7ZRJC9SE6c" target="_blank" rel="noopener"><svg><use href="#play"/></svg>1080p Demo</a>
+      </nav>
     </div>
   </header>
 
-  <main class="shell">
-    <!-- Left Column: Fault Scenarios & Controls -->
-    <section class="panel controls-panel">
-      <div class="panel-head">
-        <h2>ISO 26262 Fault Injection</h2>
-        <div class="run-controls">
-          <button id="btnToggleRun" class="btn btn-primary" type="button">Pause</button>
-          <button id="btnStep" class="btn btn-ghost" type="button">Step +1 ms</button>
-          <button id="btnReset" class="btn btn-ghost" type="button">Reset</button>
+  <main class="wrap">
+    <div class="toolbar">
+      <h1>Steer-by-Wire Workbench</h1>
+      <div class="clock mono">
+        <span id="runState" class="good beacon">LIVE</span>
+        <span>1 kHz twin</span><span id="tickReadout">TICK 000000</span>
+      </div>
+      <div class="transport">
+        <button id="btnToggleRun" class="primary"><svg><use id="playIcon" href="#pause"/></svg><span id="playText">Pause</span></button>
+        <button id="btnStep"><svg><use href="#step"/></svg>Step +1 ms</button>
+        <button id="btnReset"><svg><use href="#reset"/></svg>Reset</button>
+      </div>
+    </div>
+
+    <div class="console">
+      <div class="sidebar">
+        <section class="panel inputs">
+          <div class="head">
+            <h2><svg><use href="#controls"/></svg>Driver inputs</h2>
+            <span class="mono" id="inputMode">AUTO</span>
+          </div>
+          <div class="sliders">
+            <label for="speedSlider">Vehicle speed <strong id="speedReadout">110 km/h</strong></label>
+            <input id="speedSlider" type="range" min="0" max="1800" step="10" value="1100">
+            <div class="ends"><span>0</span><span>90</span><span>180 km/h</span></div>
+            <label for="cmdSlider">Handwheel command <strong id="cmdReadout">—</strong></label>
+            <input id="cmdSlider" type="range" min="-540000" max="540000" step="1000" value="0">
+            <div class="ends"><span>−540°</span><span>0°</span><span>+540°</span></div>
+          </div>
+        </section>
+
+        <section class="panel faults">
+          <div class="head">
+            <h2><svg><use href="#bolt"/></svg>Fault injection</h2>
+            <small>New run per preset</small>
+          </div>
+          <div class="scenario-grid" role="group" aria-label="Simulation presets">
+            <button class="scenario-btn" data-scenario="nominal" aria-pressed="true" title="110 km/h · automatic lane changes"><svg><use href="#road"/></svg>Nominal highway</button>
+            <button class="scenario-btn" data-scenario="highway_clamp" title="130 km/h · +85° command limited to ±42°"><svg><use href="#limit"/></svg>Rollover envelope clamp</button>
+            <button class="scenario-btn" data-scenario="ch_a_drift" title="Increase CH-A bias until the voter isolates it"><svg><use href="#wave"/></svg>CH-A drift</button>
+            <button class="scenario-btn" data-scenario="ch_a_stuck" title="Freeze CH-A at −25° · cross-check against yaw"><svg><use href="#freeze"/></svg>CH-A stuck</button>
+            <button class="scenario-btn" data-scenario="ch_b_stuck" title="Freeze CH-B at +25° · cross-check against yaw"><svg><use href="#freeze"/></svg>CH-B stuck</button>
+            <button class="scenario-btn" data-scenario="e2e_crc" title="Flip one CRC bit on each frame"><svg><use href="#crc"/></svg>E2E CRC corruption</button>
+            <button class="scenario-btn" data-scenario="e2e_alive" title="Replay the last accepted alive counter"><svg><use href="#timer"/></svg>Frozen alive counter</button>
+            <button class="scenario-btn" data-scenario="dual_loss" title="Lose both sensors and decelerate to a stop"><svg><use href="#loss"/></svg>Dual sensor loss</button>
+          </div>
+          <div class="recovery">
+            <div class="mono" id="mobileResult"></div>
+            <button id="btnRecover"><svg><use href="#reset"/></svg>Stationary recovery</button>
+            <small id="recoveryStatus" role="status">Stop at 0 km/h to restore both sensors.</small>
+          </div>
+        </section>
+      </div>
+      <section class="panel assembly">
+        <div class="head">
+          <h2><svg><use href="#wheel"/></svg>Steering assembly</h2>
+          <span id="modeBadge" class="badge beacon good" role="status">NORMAL</span>
+        </div>
+        <div class="instruments">
+          <figure>
+            <svg id="wheelSvg" viewBox="0 0 280 205" role="img" aria-label="Handwheel command and speed-dependent limit arc">
+              <title>Drag to steer. The amber arc marks the allowed range.</title>
+              <defs>
+                <linearGradient id="metal" x2="0" y2="1">
+                  <stop stop-color="#afc2cf"/><stop offset=".26" stop-color="#526980"/><stop offset=".52" stop-color="#243343"/><stop offset="1" stop-color="#718599"/>
+                </linearGradient>
+                <linearGradient id="grip" x2=".22" y2="1">
+                  <stop stop-color="#384958"/><stop offset=".25" stop-color="#18232e"/><stop offset=".53" stop-color="#293a4b"/><stop offset=".88" stop-color="#101720"/><stop offset="1" stop-color="#273440"/>
+                </linearGradient>
+                <radialGradient id="hub" cx=".4" cy=".24" r=".78"><stop stop-color="#344453"/><stop offset="1" stop-color="#0c131c"/></radialGradient>
+                <g id="spoke">
+                  <path d="M-67-12 -19-9 -12 17 -29 13 -59 4Z" fill="url(#metal)" stroke="#75889a"/>
+                  <path d="M-62-10 -22-8 -23 9 -58 1Z" fill="#0b111a" stroke="#364656"/>
+                  <path d="M-49-5h10m-10 3h7m6-3h4m-4 3h4" stroke="#8c9fb2" stroke-width="1.4"/>
+                </g>
+              </defs>
+              <g transform="translate(140 110)">
+                <g id="scale"></g>
+                <path id="arcTrack" fill="none" stroke="#293947" stroke-width="4"/>
+                <path id="envArc" fill="none" stroke="#f59e0b" stroke-width="4"/>
+                <path id="cmdPointer" d="M-5-84H5L0-76Z" fill="#29def6"/>
+                <g id="wheelGroup">
+                  <circle r="64" stroke="#04070a" stroke-width="20" fill="none"/>
+                  <path d="M-24 11 -12 65H12L24 11Z" fill="url(#metal)" stroke="#798da1"/>
+                  <path d="M-16 17 -7 55H7L16 17Z" fill="#0c141f"/>
+                  <path d="M-8 28 -4 50H4L8 28" fill="none" stroke="#475d70" stroke-width="2"/>
+                  <use href="#spoke"/><use href="#spoke" transform="scale(-1 1)"/>
+                  <circle r="64" stroke="url(#metal)" stroke-width="17" fill="none"/>
+                  <circle r="64" stroke="url(#grip)" stroke-width="14.5" fill="none"/>
+                  <circle r="59" stroke="#687e8d" stroke-dasharray="2 2.5" stroke-opacity=".7" fill="none"/>
+                  <path d="M-4-72H4V-55H-4Z" fill="#22d3ee"/>
+                  <circle r="27" fill="url(#metal)" stroke="#0a0f15" stroke-width="2"/>
+                  <circle r="24" fill="url(#hub)" stroke="#08131f" stroke-width="2"/>
+                  <use href="#shield" x="-10" y="-11" width="20" height="22"/>
+                </g>
+              </g>
+            </svg>
+            <figcaption>Handwheel <strong id="handwheelReadout">—</strong></figcaption>
+          </figure>
+          <figure>
+            <svg id="rackSvg" viewBox="0 0 280 205" role="img" aria-label="Front rack with schematic tire orientation and actuated angle indicator">
+              <defs>
+                <linearGradient id="rubber">
+                  <stop stop-color="#475768"/><stop offset=".12" stop-color="#1d2b36"/><stop offset=".5" stop-color="#354656"/><stop offset=".88" stop-color="#1c2732"/><stop offset="1" stop-color="#415364"/>
+                </linearGradient>
+                <pattern id="tread" width="38" height="11" patternUnits="userSpaceOnUse" x="-19">
+                  <path d="m0 0 12 6m2-2 5 3 5-3m2 2 12-6M12 0v11M26 0v11" stroke="#0a121a" stroke-width="2" fill="none"/>
+                </pattern>
+                <g id="tire">
+                  <rect x="-19" y="-47" width="38" height="94" rx="8" fill="url(#rubber)" stroke="#869bac" stroke-width="1.3"/>
+                  <rect x="-18" y="-45" width="36" height="90" rx="6" fill="url(#tread)"/>
+                  <path d="M0-62V-51M0 51V60" stroke="#22d3ee" stroke-width="2"/>
+                  <path d="M-5-58 0-65 5-58" fill="#22d3ee"/>
+                </g>
+                <g id="suspension">
+                  <path d="m47 90 59-39v13L63 95l41 23v11L48 102Z" stroke="#60778c" fill="#1c2b38"/>
+                  <rect x="97" y="45" width="11" height="91" rx="3" fill="url(#rubber)" stroke="#526579"/>
+                  <rect x="49" y="81" width="19" height="29" rx="3" fill="url(#metal)" stroke="#516375"/>
+                  <circle cx="62" cy="96" r="5" fill="#18212d" stroke="#798fa1"/>
+                  <path d="M62 100v21l23 4" stroke="#7792ab" stroke-width="5" fill="none"/>
+                  <circle cx="62" cy="121" r="4" fill="#243442" stroke="#22d3ee"/>
+                  <path d="M39 22v145" stroke="#586e84" stroke-dasharray="3 4"/>
+                </g>
+              </defs>
+              <path d="M140 14v152M9 96h262" stroke="#35495a" stroke-dasharray="4 5"/>
+              <use href="#suspension"/><use href="#suspension" transform="translate(280 0) scale(-1 1)"/>
+              <rect x="107" y="56" width="66" height="7" fill="url(#metal)"/>
+              <path d="M121 67h38l-7 30h-24Z" fill="#192935" stroke="#4f697e"/>
+              <rect x="135" y="72" width="10" height="50" fill="url(#rubber)" stroke="#7390a8"/>
+              <g id="rackBar">
+                <rect x="74" y="122" width="132" height="6" rx="3" fill="#22d3ee"/>
+                <path d="M82 125h17m82 0h17" stroke="#55697b" stroke-width="14" stroke-dasharray="3 1.5"/>
+              </g>
+              <rect x="101" y="115" width="78" height="20" rx="4" fill="url(#metal)" stroke="#8ba6b9"/>
+              <rect x="109" y="120" width="62" height="10" rx="2" fill="#08121c"/>
+              <path d="M112 125h56" stroke="#06b6d4" stroke-width="5" stroke-dasharray="2 2"/>
+              <circle cx="140" cy="108" r="10" fill="#102532" stroke="#7797ab" stroke-width="3"/>
+              <path id="pinion" d="M140 101v14m-7-7h14" stroke="#22d3ee" stroke-width="2"/>
+              <g transform="translate(39 96)"><use id="leftTire" href="#tire"/></g>
+              <g transform="translate(241 96)"><use id="rightTire" href="#tire"/></g>
+              <path d="M32 173h216" stroke="#485b6b" stroke-width="2"/>
+              <path d="M32 181h216" stroke="#73879a" stroke-width="5" stroke-dasharray="1 5"/>
+              <path d="M32 168v11m108-11v11m108-11v11" stroke="#a3b8c9"/>
+              <path id="rackTravel" stroke="#22d3ee" stroke-width="3"/>
+              <path id="rackPointer" d="M134 160h12l-6 8Z M140 168v12" stroke="#22d3ee" stroke-width="2" fill="#22d3ee"/>
+              <g text-anchor="middle" class="scale-text"><text x="32" y="198">−540°</text><text x="140" y="198">0°</text><text x="248" y="198">+540°</text></g>
+            </svg>
+            <figcaption>Front rack <strong id="actuatedReadout">—</strong></figcaption>
+          </figure>
+        </div>
+        <div class="safety">
+          <div><svg><use href="#limit"/></svg>Speed envelope <strong id="envelopeReadout" class="warn">—</strong></div>
+          <div><svg><use href="#clutch"/></svg>Fail-safe clutch <strong id="clutchReadout" class="good">—</strong></div>
+        </div>
+      </section>
+
+      <section class="panel sensors">
+        <div class="head"><h2><svg><use href="#sensors"/></svg>Sensor fusion</h2><span class="mono" id="faultCountTag">—</span></div>
+        <div class="channels">
+          <div><span>CH-A <small>Primary</small></span><strong id="chAReadout">—</strong><small id="chAState"></small></div>
+          <div><span>CH-B <small>Redundant</small></span><strong id="chBReadout">—</strong><small id="chBState"></small></div>
+          <div><span>CH-C <small>Kinematic</small></span><strong id="chCReadout">—</strong><small id="chCState"></small></div>
+          <div><span>Fused output</span><strong id="fusedReadout">—</strong></div>
+        </div>
+        <div id="faultPills" class="mono"></div>
+      </section>
+
+      <section class="panel scope">
+        <div class="head">
+          <h2><svg><use href="#wave"/></svg>Live oscilloscope</h2>
+          <select id="timeWindow" aria-label="Oscilloscope time window">
+            <option value="100">100 ms</option><option value="1000">1 s</option><option value="3000" selected>3 s</option><option value="6000">6 s</option>
+          </select>
+        </div>
+        <div class="legend" role="group" aria-label="Toggle traces">
+          <button data-trace="a" aria-pressed="true">CH-A</button>
+          <button data-trace="b" aria-pressed="true">CH-B</button>
+          <button data-trace="c" aria-pressed="true">CH-C</button>
+          <button data-trace="cmd" aria-pressed="true">Command</button>
+          <button data-trace="act" aria-pressed="true">Rack</button>
+          <button data-trace="env" aria-pressed="true">± Limit</button>
+        </div>
+        <div class="plot"><canvas id="scopeCanvas" role="img" aria-label="Steering angles in degrees over simulation time. Matching channels overlap."></canvas></div>
+      </section>
+
+      <section class="panel bus">
+        <div class="head"><h2><svg><use href="#chip"/></svg>Bus integrity</h2><span id="e2eState" class="badge">—</span></div>
+        <div class="bus-data">
+          <div class="profile">AUTOSAR E2E Profile-1 <small>CAN-FD</small></div>
+          <div>SAE-J1850 CRC-8 <strong id="crcReadout">—</strong></div>
+          <div>Alive counter <strong><span id="aliveReadout">—</span> <small>/ 14</small></strong></div>
+          <div id="aliveTrack" aria-hidden="true"></div>
+          <div>Data ID <strong id="dataId"></strong></div>
+          <div>FNV-1a chain <strong id="hashReadout">—</strong></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel evidence" aria-label="Verification and architecture">
+      <div class="head">
+        <div class="tabs" role="tablist" aria-label="Evidence">
+          <button role="tab" aria-controls="tab-ci" aria-selected="true" id="ciTab" data-tab="ci"><svg><use href="#check"/></svg>CI proof</button>
+          <button role="tab" aria-controls="tab-qnx" aria-selected="false" id="qnxTab" data-tab="qnx" tabindex="-1"><svg><use href="#chip"/></svg>QNX 8.0<span> architecture</span></button>
+          <button role="tab" aria-controls="tab-log" aria-selected="false" id="logTab" data-tab="log" tabindex="-1"><svg><use href="#log"/></svg>Event log</button>
+        </div>
+        <span class="mono" id="parityBadge">Checking C11 ↔ JS…</span>
+      </div>
+      <div id="tab-ci" role="tabpanel" aria-labelledby="ciTab">
+        <div class="ci-grid">
+          <div>GCC 15 · Nominal<strong id="ciGccLat">Loading…</strong><small>p50 / p99 · 1 kHz step</small></div>
+          <div>GCC 15 · Fault isolation<strong id="ciFaultLat">Loading…</strong><small>p50 / p99 · isolation step</small></div>
+          <div>Clang 21.1.8 · ASan + UBSan<strong id="ciClang">Loading…</strong><small>p50 · nominal step</small></div>
+          <div>Zero-heap linker trap<strong id="ciHeap">0 heap calls</strong><small>10,000 ticks + fault transitions</small></div>
+        </div>
+        <div class="proof-links">
+          <a href="https://github.com/webinstudio-plugins/steerguard-qnx8/actions/runs/49180388310" target="_blank" rel="noopener">CI Run 49180388310 <svg><use href="#external"/></svg></a>
+          <span>Linux host · 1 ms tick budget · 10 ms FTTI</span>
+          <a href="./benchmarks/golden_trace.json">Golden trace</a>
+          <a href="./benchmarks/ci_gcc_results.json">GCC JSON</a>
+          <a href="./benchmarks/ci_clang_asan_results.json">Clang JSON</a>
         </div>
       </div>
-
-      <div class="scenario-grid" role="group" aria-label="Fault injection scenarios">
-        <button class="scenario-btn active" data-scenario="nominal" type="button">
-          <strong>1. Nominal Highway</strong>
-          <span>110 km/h smooth lane change · Dual CH-A/B locked</span>
-        </button>
-        <button class="scenario-btn" data-scenario="highway_clamp" type="button">
-          <strong>2. Rollover Envelope Clamp</strong>
-          <span>130 km/h · +85° cmd clamped hard to ±42.0°</span>
-        </button>
-        <button class="scenario-btn" data-scenario="ch_a_stuck" type="button">
-          <strong>3. CH-A Stuck → CH-C Failover</strong>
-          <span>CH-A frozen at −25° · IMU yaw isolates CH-A in 3 ms</span>
-        </button>
-        <button class="scenario-btn" data-scenario="e2e_crc" type="button">
-          <strong>4. AUTOSAR E2E CRC-8 Flip</strong>
-          <span>SAE-J1850 bit-flip · Hold → Limp-Home at 3rd miss</span>
-        </button>
-        <button class="scenario-btn" data-scenario="e2e_alive" type="button">
-          <strong>5. CAN-FD Frozen Alive Counter</strong>
-          <span>Stale frame replay · Rejected within 1 ms</span>
-        </button>
-        <button class="scenario-btn" data-scenario="dual_loss" type="button">
-          <strong>6. Dual Loss → Clutch Lockout</strong>
-          <span>CH-A &amp; CH-B offline · Safe centering → Mech clutch</span>
-        </button>
-      </div>
-
-      <div class="sliders">
-        <label class="slider-row">
-          <div class="slider-meta">
-            <span>Vehicle Speed</span>
-            <strong id="speedReadout" class="mono">110.0 km/h</strong>
-          </div>
-          <input id="speedSlider" type="range" min="0" max="1800" step="10" value="1100" />
-        </label>
-        <label class="slider-row">
-          <div class="slider-meta">
-            <span>Driver Angle Command</span>
-            <strong id="cmdReadout" class="mono">+12.0°</strong>
-          </div>
-          <input id="cmdSlider" type="range" min="-180000" max="180000" step="1000" value="12000" />
-        </label>
-      </div>
-
-      <div class="recovery-bar">
-        <button id="btnRecover" class="btn btn-amber" type="button">Stationary Recovery (0 km/h)</button>
-        <span id="recoveryStatus" class="mono muted">Requires 0.0 km/h &amp; healthy sensors</span>
-      </div>
-    </section>
-
-    <!-- Center Column: Live Rack Gauge & Oscilloscope -->
-    <section class="panel visual-panel">
-      <div class="panel-head">
-        <h2>Steer-by-Wire Actuator &amp; Safety Envelope</h2>
-        <span id="tickReadout" class="mono muted">Tick 0 · E2E CRC 0x00</span>
-      </div>
-
-      <div class="visual-top">
-        <div class="wheel-card">
-          <svg id="wheelSvg" viewBox="0 0 240 200" width="240" height="200" aria-label="Steering rack and envelope visualizer">
-            <defs>
-              <linearGradient id="envGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18" />
-                <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.45" />
-                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.18" />
-              </linearGradient>
-            </defs>
-            <!-- Envelope arc -->
-            <path id="envArc" d="" fill="none" stroke="url(#envGrad)" stroke-width="10" stroke-linecap="round" />
-            <!-- Outer bezel -->
-            <circle cx="120" cy="96" r="68" fill="none" stroke="#243045" stroke-width="2" />
-            <!-- Steering wheel group rotated dynamically -->
-            <g id="wheelGroup" transform="rotate(0 120 96)">
-              <circle cx="120" cy="96" r="54" fill="none" stroke="#e2e8f0" stroke-width="7" />
-              <line x1="66" y1="96" x2="174" y2="96" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
-              <line x1="120" y1="96" x2="120" y2="150" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" />
-              <rect x="116" y="38" width="8" height="14" rx="2" fill="#38bdf8" />
-              <circle cx="120" cy="96" r="14" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5" />
-            </g>
-            <!-- Front rack displacement bar -->
-            <rect x="36" y="174" width="168" height="8" rx="4" fill="#1e293b" />
-            <rect id="rackPointer" x="114" y="170" width="12" height="16" rx="3" fill="#38bdf8" />
-          </svg>
-          <div class="wheel-metrics">
-            <div><span>Actuated</span><strong id="actuatedReadout" class="mono">0.00°</strong></div>
-            <div><span>Envelope</span><strong id="envelopeReadout" class="mono">±78.9°</strong></div>
-            <div><span>Mech Clutch</span><strong id="clutchReadout" class="mono">OPEN</strong></div>
-          </div>
-        </div>
-
-        <div class="kpi-stack">
-          <div class="kpi">
-            <span class="kpi-label">CH-A Primary Sensor</span>
-            <strong id="chAReadout" class="mono">0.00°</strong>
-            <em id="chAState" class="tag tag-ok">LOCKED</em>
-          </div>
-          <div class="kpi">
-            <span class="kpi-label">CH-B Redundant Sensor</span>
-            <strong id="chBReadout" class="mono">0.00°</strong>
-            <em id="chBState" class="tag tag-ok">LOCKED</em>
-          </div>
-          <div class="kpi">
-            <span class="kpi-label">Fused Voter Output</span>
-            <strong id="fusedReadout" class="mono">0.00°</strong>
-            <em id="e2eState" class="tag tag-ok">E2E VALID</em>
-          </div>
-          <div class="kpi">
-            <span class="kpi-label">FNV-1a Telemetry Chain</span>
-            <strong id="hashReadout" class="mono">0x811c9dc5</strong>
-            <em id="faultCountTag" class="tag tag-ok">0 FAULTS</em>
-          </div>
-        </div>
-      </div>
-
-      <div class="scope-wrap">
-        <div class="scope-legend">
-          <span><i class="dot dot-cmd"></i>Command</span>
-          <span><i class="dot dot-act"></i>Actuated Output</span>
-          <span><i class="dot dot-env"></i>Speed Envelope (±Limit)</span>
-          <span id="faultPills" class="fault-inline mono"></span>
-        </div>
-        <canvas id="scopeCanvas" width="680" height="185"></canvas>
-      </div>
-    </section>
-
-    <!-- Bottom Wide Panel: QNX 8.0 Architecture, CI Proof & Event Log -->
-    <section class="panel arch-panel">
-      <div class="panel-head">
-        <h2>QNX Neutrino 8.0 Architecture &amp; Host Verification Evidence</h2>
-        <div class="tabs" role="tablist">
-          <button class="tab active" data-tab="qnx" type="button">QNX 8.0 /dev/steerguard0</button>
-          <button class="tab" data-tab="ci" type="button">C11 Zero-Heap &amp; CI Proof</button>
-          <button class="tab" data-tab="log" type="button">Live Safety Event Log</button>
-        </div>
-      </div>
-
-      <div id="tab-qnx" class="tab-body active">
+      <div id="tab-qnx" role="tabpanel" aria-labelledby="qnxTab" hidden>
         <div class="qnx-grid">
           <article class="qnx-card">
             <h3>SCHED_FIFO Priority Bands (Zero APS)</h3>
@@ -184,7 +286,7 @@
           </article>
           <article class="qnx-card">
             <h3>QNX 8.0 Secpol &amp; Boot Image</h3>
-            <p>Least-privilege security domains compiled via <code>secpolcompile</code> and booted with <code>mkifs</code> on <code>aarch64le</code>:</p>
+            <p>The boot image design uses least-privilege security domains with <code>secpolcompile</code> and <code>mkifs</code> on <code>aarch64le</code>:</p>
             <ul class="mono-list">
               <li><code>steerguard_voter_t</code> — owns <code>/dev/steerguard0</code>, zero network, <code>DENY SPAWN</code></li>
               <li><code>steerguard_gateway_t</code> — channel connect only, max prio 52</li>
@@ -193,41 +295,14 @@
           </article>
         </div>
       </div>
-
-      <div id="tab-ci" class="tab-body">
-        <div class="ci-grid">
-          <div class="ci-stat">
-            <span>Zero-Heap Linker Proof</span>
-            <strong id="ciHeap" class="mono">0 calls (-Wl,--wrap=malloc)</strong>
-            <small>10,000-tick endurance + all fault transitions</small>
-          </div>
-          <div class="ci-stat">
-            <span>C11 ↔ JS Bit-Exact Parity</span>
-            <strong id="ciParity" class="mono">64 / 64 ticks</strong>
-            <small>Exact FNV-1a telemetry audit chain match</small>
-          </div>
-          <div class="ci-stat">
-            <span>GCC 15 Nominal 1 kHz Step</span>
-            <strong id="ciGccLat" class="mono">CI Verified (&lt; 0.001 ms)</strong>
-            <small>1,000,000 ns tick budget · 10 ms FTTI</small>
-          </div>
-          <div class="ci-stat">
-            <span>Clang ASan + UBSan</span>
-            <strong id="ciClang" class="mono">0 memory / UB errors</strong>
-            <small>Full sanitizer sweep in GitHub Actions CI</small>
-          </div>
-        </div>
-        <p class="honest-note">
+      <div id="tab-log" role="tabpanel" aria-labelledby="logTab" hidden>
+        <div id="eventLog" class="mono" tabindex="0" aria-label="Latest safety events first"></div>
+      </div>
+      <p class="honest-note">
           <strong>Verification Scope:</strong> The C11 safety kernel (<code>src/steerguard_core.c</code>), zero-heap linker trap, ASan/UBSan suite, latency benchmarks, and 64-tick JS parity are executed in CI on Linux hosts. The QNX 8.0 resource manager (<code>src/qnx8/steerguard_resmgr.c</code>), <code>steerguard.secpol</code>, and <code>steerguard_aarch64le.build</code> are structurally audited against QNX SDP 8.0 APIs without claiming execution on physical QNX hardware.
         </p>
-      </div>
-
-      <div id="tab-log" class="tab-body">
-        <div id="eventLog" class="event-log mono"></div>
-      </div>
     </section>
+    <footer>QNX Global Hackathon 2026 · Track 2 · Automotive &amp; Mobility</footer>
   </main>
-
-  <script type="module" src="app.mjs"></script>
 </body>
 </html>
